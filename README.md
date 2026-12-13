@@ -22,7 +22,7 @@
 - Created VNet `vnet-d3` (`10.30.0.0/16`) with subnet `snet-vm` (`10.30.1.0/24`) in `rg-az104-d3`.
 - Deployed `vm-win-01` into it with no public IP and no inbound ports.
 - **Verified:** VM running, NIC in `vnet-d3/snet-vm`, OS disk is a managed disk.
-![windows vm created on a private subnet](vmnet03.png)
+![windows vm created on a private subnet](vment03.png)
 
 ## 098: Create a Linux VM and use SSH keys
 
@@ -34,20 +34,22 @@
 ## 099: Resize a VM
 
 - create a VM and then resize the VM and hit the deallocate rule.
-- i had an already cretaed VM, i added 32Gb  to thVM, and then upgraded it to 64Gb (RAM)
+- i had an already cretaed VM, i added 32Gb  to the VM, and then upgraded it to 64Gb (RAM)
+  
   ![vm resized](resizeVM.png)
 
 ## 100: Attach, initialize and expand a data disk
 
 - for this task, i used an already created VM.
 - VM → Disks → Add data disk → new managed disk 32 GiB, host cache = ReadOnly for data (None for logs/disks that need it). Save
-![expanding a data disk](azlab100.png)
+![expanding a data disk](az104lab100.png)
 
 ## 101: Disk types, snapshots and swapping an OS disk
 
 - Snapshotted the OS disk, created a new managed disk from it, deallocated the VM, and swapped the OS disk.
 - **Verified:** VM booted from the new disk.
 ![swapping an OS disk](diskswap.png)
+
 ![Vm dealloctaed](deallocated.png)
 
 ## 102: Encryption at host
@@ -55,7 +57,7 @@
 - Registered `Microsoft.Compute/EncryptionAtHost` from Cloud Shell, because it wasn't listed under the portal's Preview features.
 - Deallocated the VM, enabled the setting, and started it again.
 - **Verified:** `az vm show ... --query securityProfile.encryptionAtHost` returned `true`.
-  ![encryption at Host](encrptathost.png)
+  ![encryption at Host](encryptathost.png)
   ![encryption at Host 2](encryptathost2.png)
 
 ## 103: Customer-managed keys for managed disks
@@ -79,7 +81,7 @@
 - Created `vm-z1` (Zone 1) and `vm-z2` (Zone 2) on the same VNet.
 - **Verified:** each VM's Overview shows its zone.
 - **Note:** a VM uses a zone or an availability set, not both.
-  ![VM 1 in AZ Zone 1](azlab105.png)
+  ![VM 1 in AZ Zone 1](az104lab105.png)
   ![VM 2 in AZ Zone 2](azlab105b.png)
 
 ## 106: Move a VM to another resource group
